@@ -37,12 +37,21 @@ const drawing = (q, base) => q.figure.tex
   ? el('div', 'pic eqs', ...q.figure.tex.map(t => el('p', '', ...math(t))))
   : el('div', 'pic', picture(q.figure, base, `${q.id}번 문제 그림`));
 
-const head = (q, side, hasAttempt) => el('div', 'top',
+const result = (q, guessed) => {
+  if (q.result !== 'right') return el('span', `tag ${q.result}`, RESULT[q.result]);
+  const b = el('button', `tag ${guessed ? 'guess' : 'right'}`, guessed ? '찍어서 맞힘' : RESULT.right);
+  b.type = 'button';
+  b.dataset.guess = '';
+  b.setAttribute('aria-pressed', guessed);
+  return b;
+};
+
+const head = (q, side, hasAttempt, guessed) => el('div', 'top',
   el('div', 'seg', el('i', side === 'front' ? 'on' : ''), el('i', side === 'back' ? 'on' : '')),
   el('div', 'id',
     el('b', '', `${q.id}번`),
     el('span', 'name', q.subjectName),
-    hasAttempt ? el('span', `tag ${q.result}`, RESULT[q.result]) : null));
+    hasAttempt ? result(q, guessed) : null));
 
 const stem = (q, base) => el('div', 'stem',
   el('p', '', ...inline(q.stem, base)),
@@ -55,7 +64,7 @@ const sign = (mark, label) => {
   return s;
 };
 
-function front(q, base, picked, hasAttempt) {
+function front(q, base, picked, hasAttempt, guessed) {
   const lengths = q.choices.map(c => plain(c).length);
   const widest = Math.max(0, ...q.choices.flatMap(c => pictures(c).map(p => p.w)));
   const list = el('ol', Math.max(...lengths) < 11 && widest <= 105 ? 'two' : '');
@@ -77,18 +86,18 @@ function front(q, base, picked, hasAttempt) {
   const redo = el('button', 'redo', '답 지우기');
   redo.type = 'button';
   redo.dataset.redo = '';
-  const hero = el('div', `hero${q.figure ? ' figure' : ''}`, head(q, 'front', hasAttempt),
+  const hero = el('div', `hero${q.figure ? ' figure' : ''}`, head(q, 'front', hasAttempt, guessed),
     q.figure ? drawing(q, base) : el('div', 'mid', stem(q, base)));
   const info = el('div', 'info', q.figure ? stem(q, base) : null, list,
     el('div', 'rate', label, known ? el('u', '', meter) : null, picked ? redo : null));
   return [hero, info];
 }
 
-function back(q, base, picked, hasAttempt) {
+function back(q, base, picked, hasAttempt, guessed) {
   const mine = !hasAttempt ? null
     : q.result === 'wrong' ? el('p', 'mine bad', `시험 때 내 답 ${CIRCLE[q.mine - 1]}`)
     : el('p', 'mine', q.result === 'right' ? '시험 때 맞힌 문제' : '시험 때 풀지 않은 문제');
-  const hero = el('div', 'hero', head(q, 'back', hasAttempt),
+  const hero = el('div', 'hero', head(q, 'back', hasAttempt, guessed),
     el('div', 'ans', el('p', 'k', '정답'),
       el('p', 'a', el('span', 'no', CIRCLE[q.answer - 1]), el('span', '', ...inline(q.choices[q.answer - 1], base, '정답 수식'))),
       mine,
@@ -101,10 +110,10 @@ function back(q, base, picked, hasAttempt) {
   return [hero, exp];
 }
 
-export function renderCard(q, { base, side, picked, hasAttempt }) {
+export function renderCard(q, { base, side, picked, hasAttempt, guessed }) {
   const card = el('article', `card ${side} s${(q.subject - 1) % 5 + 1}`);
   card.dataset.id = q.id;
-  card.append(...(side === 'front' ? front : back)(q, base, picked, hasAttempt));
+  card.append(...(side === 'front' ? front : back)(q, base, picked, hasAttempt, guessed));
   card.append(el('span', 'stamp l', '다시'), el('span', 'stamp r', '알아요'), el('span', 'stamp u', '보면 알아요'));
   return card;
 }
