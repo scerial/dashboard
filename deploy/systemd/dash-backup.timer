@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily backup of planner and card records
+
+[Timer]
+OnCalendar=*-*-* 04:30:00 Asia/Seoul
+Persistent=true
+
+[Install]
+WantedBy=timers.target

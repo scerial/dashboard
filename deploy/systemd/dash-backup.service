@@ -1,0 +1,6 @@
+[Unit]
+Description=Back up planner and card records
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash %h/dashboards/backup.sh

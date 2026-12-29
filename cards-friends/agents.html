@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121110">
+<meta name="robots" content="noindex">
+<title>에이전트 연결</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{color-scheme:dark;--ink:#f4f1ec;--mute:#a39d94;--line:#3a3632;--accent:#fb923c}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#121110;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:620px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20px 60px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:30px}header b{font-weight:500}header a{margin-left:auto}
+a{color:var(--mute)}a:hover{color:var(--ink)}
+h1{margin:0 0 8px;font-size:clamp(1.6rem,5.5vw,2.2rem);font-weight:500;letter-spacing:-.02em}h2{margin:38px 0 8px;font-size:1.15rem;font-weight:600}
+p{margin:0 0 14px}.mute,small{color:var(--mute)}
+.copy{display:flex;gap:10px;align-items:stretch;margin:0 0 14px}code{flex:1;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:6px;background:#1d1b19;font:.95rem/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;word-break:break-all}
+button{font:inherit;min-height:44px;padding:8px 18px;border:1px solid var(--mute);border-radius:4px;background:none;color:#d9d3ca;cursor:pointer;white-space:nowrap}button:hover{color:var(--ink);border-color:var(--ink)}button:disabled{opacity:.5}
+.solid{background:var(--ink);border-color:var(--ink);color:#121110!important;font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}label{flex:1 1 220px;display:grid;gap:6px;color:var(--mute);font-size:.92rem}
+input{font:inherit;min-height:44px;width:100%;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:#2a2724;color:var(--ink)}
+#new{margin-top:16px;padding:18px;border:1px solid var(--accent);border-radius:10px}#new p:last-child{margin:0}
+ul{margin:0;padding:0;list-style:none}li{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}li:last-child{border-bottom:1px solid var(--line)}li div{flex:1;min-width:0;overflow-wrap:anywhere}li small{display:block;font-size:.88rem}
+.err{color:#ff9b8a}
+</style>
+</head>
+<body>
+<main>
+<header>%FACE%<b>%NAME%</b><a href="/profiles">프로필 화면으로</a></header>
+<h1>에이전트 연결</h1>
+<p class="mute">쓰시는 AI 프로그램이 이 프로필의 문제와 진도를 읽고 카드를 분류할 수 있습니다. 원격 MCP를 지원하는 프로그램이면 회사와 상관없이 연결됩니다.</p>
+<h2>로그인으로 연결</h2>
+<p>프로그램 설정에서 MCP 서버나 커넥터를 추가하고 아래 주소를 넣으세요. 이 사이트의 승인 화면이 열리면 연결하기를 누르면 됩니다.</p>
+<div class="copy"><code id="url">%URL%</code><button type="button" data-copy="url">복사</button></div>
+<h2>연결 키로 연결</h2>
+<p>승인 화면을 열지 못하는 프로그램에서만 쓰세요. 키를 가진 사람은 이 프로필의 진도를 보고 바꿀 수 있으니 다른 사람에게 보내지 마세요.</p>
+<form id="make"><label>어디에 쓸 키인가요?<input id="name" maxlength="30" autocomplete="off" required></label><button>키 만들기</button></form>
+<div id="new" hidden><p><b>지금만 보이는 키입니다.</b> 위 주소와 함께 아래 헤더를 프로그램에 넣으세요.</p><div class="copy"><code id="key"></code><button type="button" data-copy="key">복사</button></div><p class="mute">180일 동안 쓸 수 있습니다. 비밀번호를 바꾸면 바로 끊깁니다.</p></div>
+<h2>연결된 곳</h2>
+<ul id="list"></ul>
+<p class="mute" id="none" hidden>아직 없습니다.</p>
+<p class="err" id="err" role="alert" hidden></p>
+</main>
+<script>
+const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const fail=t=>{$('err').hidden=!t;$('err').textContent=t||''};
+async function send(name,body={}){
+  let r;try{r=await fetch('/door/'+name,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch{throw Error('서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.')}
+  const d=await r.json().catch(()=>({}));if(r.status===401)location.assign('/profiles');if(!r.ok)throw Error(d.error||'처리하지 못했습니다. 다시 시도해 주세요.');return d}
+const day=t=>new Date(t*1000).toLocaleDateString('ko-KR',{month:'long',day:'numeric'});
+async function load(){const {links}=await send('links');$('none').hidden=links.length>0;
+  $('list').replaceChildren(...links.map(x=>{const b=el('button',{type:'button',textContent:'끊기',ariaLabel:x.name+' 끊기'});
+    b.onclick=async()=>{if(b.dataset.sure){b.disabled=true;try{await send('unlink',{id:x.id});await load()}catch(e){b.disabled=false;fail(e.message)}}else{b.dataset.sure=1;b.textContent='정말 끊기';setTimeout(()=>{delete b.dataset.sure;b.textContent='끊기'},4000)}};
+    return el('li',{},el('div',{},x.name,el('small',{textContent:x.place+', 마지막 사용 '+day(x.used)+(x.kind==='key'?', '+day(x.until)+'까지':'')})),b)}))}
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const c=$(b.dataset.copy);try{await navigator.clipboard.writeText(c.textContent);b.textContent='복사됨'}catch{getSelection().selectAllChildren(c);b.textContent='선택됨'}setTimeout(()=>b.textContent='복사',1500)});
+$('make').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;fail('');try{const {key}=await send('key',{name:$('name').value});$('key').textContent='Authorization: Bearer '+key;$('new').hidden=false;$('name').value='';await load()}catch(x){fail(x.message)}finally{b.disabled=false}};
+load().catch(e=>fail(e.message));
+</script>
+</body>
+</html>

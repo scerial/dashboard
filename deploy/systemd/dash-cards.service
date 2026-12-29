@@ -1,0 +1,13 @@
+[Unit]
+Description=Exam cards
+
+[Service]
+WorkingDirectory=%h/dashboards/gichul-cards
+ExecStart=/usr/bin/python3 server.py --port 8730
+Environment=PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=3
+MemoryMax=128M
+
+[Install]
+WantedBy=default.target

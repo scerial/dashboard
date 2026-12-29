@@ -1,0 +1,19 @@
+{
+  "allow": [
+    "you@example.com"
+  ],
+  "apps": [
+    {
+      "id": "study",
+      "name": "플래너",
+      "desc": "공부 계획과 기록",
+      "target": "http://127.0.0.1:8722"
+    },
+    {
+      "id": "cards",
+      "name": "기출 카드",
+      "desc": "기출문제 카드",
+      "target": "http://127.0.0.1:8730"
+    }
+  ]
+}

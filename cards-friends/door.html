@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121110">
+<meta name="robots" content="noindex">
+<title>기출 카드</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/_gw/touch/cards.png">
+<style>
+:root{color-scheme:dark;--bg:#121110;--ink:#f4f1ec;--mute:#a39d94;--line:#3a3632;--accent:#fb923c;--size:clamp(88px,25vw,148px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:default}
+main{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,4.5vh,44px);padding:max(32px,env(safe-area-inset-top)) 20px max(32px,env(safe-area-inset-bottom))}
+h1{margin:0;font-size:clamp(1.7rem,6vw,3.1rem);font-weight:500;letter-spacing:-.02em;text-align:center;text-wrap:balance}
+#who{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(20px,4vw,34px);max-width:860px;margin:0;padding:0;list-style:none}
+.p{display:grid;justify-items:center;gap:12px;width:var(--size);padding:0;border:0;background:none;color:var(--mute);transition:color .2s}
+.pic{position:relative;display:grid;place-items:center;width:var(--size);height:var(--size);border-radius:50%;transition:transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .2s}
+.pic>svg{width:100%;height:100%;border-radius:50%}
+.p b{max-width:100%;font-weight:500;font-size:clamp(.95rem,3.6vw,1.12rem);line-height:1.3;text-align:center;overflow-wrap:anywhere}
+.p:focus-visible{outline:none;color:var(--ink)}.p:focus-visible .pic{box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--accent)}
+@media(hover:hover){.p:hover{color:var(--ink)}.p:hover .pic{transform:scale(1.05);box-shadow:0 0 0 4px var(--ink)}}
+.p:active .pic{transform:scale(.97)}
+.tool .pic{border:2px solid var(--line)}.tool .pic>svg{width:36%;height:36%;border-radius:0}
+.start .pic{border:0;background:var(--accent);color:#121110}.start{color:var(--ink)}.start b{font-weight:700}
+.key{position:absolute;right:2%;bottom:2%;display:grid;place-items:center;width:30%;height:30%;border-radius:50%;background:var(--bg);color:var(--ink)}.key svg{width:58%;height:58%}
+.edit .own .pic::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z'/%3E%3Cpath d='m14.5 7.5 3 3'/%3E%3C/svg%3E") center/34% no-repeat}.edit .key{display:none}
+.line{min-height:44px;padding:9px 22px;border:1px solid var(--mute);border-radius:4px;background:none;color:var(--mute);transition:color .2s,border-color .2s}
+.line:hover,.line:focus-visible{color:var(--ink);border-color:var(--ink);outline:none}
+.solid{background:var(--ink);border-color:var(--ink);color:#121110!important;font-weight:600}.solid:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.err{margin:0;color:#ff9b8a}.hint{margin:0;max-width:34ch;color:var(--mute);text-align:center;text-wrap:balance}.hint.on{color:var(--ink)}
+dialog{width:min(430px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;padding:26px;border:1px solid var(--line);border-radius:16px;background:#1d1b19;color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.7)}dialog h2{margin:0 0 20px;font-size:1.35rem;font-weight:600}
+form{display:grid;gap:18px}label{display:grid;gap:7px;color:var(--mute);font-size:.92rem}
+.tx{min-height:48px;width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:#2a2724;color:var(--ink);font-size:1.05rem}
+.tx:focus-visible{outline:2px solid var(--accent);outline-offset:1px}small{font-size:.86rem;line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.end{justify-content:flex-end}.row .line{padding:8px 16px}
+.face{display:grid;justify-items:center;gap:14px}.face svg.big{width:112px;height:112px}
+.sw{width:44px;height:44px;padding:0;border:5px solid #1d1b19;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px transparent}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}.sw:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#colors{flex-wrap:nowrap;gap:4px}@media(max-width:480px){#who.four{--size:74px;gap:20px 13px;flex-wrap:nowrap}#who.four b{font-size:.88rem}}
+.far{margin-right:auto;color:#ff9b8a;border-color:#7a3a30}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title">누가 사용하나요?</h1>
+<ul id="who"></ul>
+<p class="hint" id="hint" role="status"></p>
+<p class="err" id="err" role="alert" hidden></p>
+<button class="line" id="manage" type="button" hidden>프로필 관리</button>
+</main>
+
+<dialog id="d-code" aria-labelledby="h-code"><h2 id="h-code">초대 코드 입력</h2><form>
+<label>초대 코드<input class="tx" id="code" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" required><small>코드 하나로 프로필 하나를 만들 수 있습니다.</small></label>
+<p class="err" role="alert" hidden></p><div class="row end"><button class="line no" type="button">취소</button><button class="line solid">다음</button></div></form></dialog>
+
+<dialog id="d-join" aria-labelledby="h-join"><h2 id="h-join">프로필 만들기</h2><form>
+<div class="face"><svg class="big" id="j-face" viewBox="0 0 64 64" aria-hidden="true"></svg><div class="row" id="colors" role="group" aria-label="프로필 색"></div></div>
+<label>프로필 이름<input class="tx" id="j-name" maxlength="12" autocomplete="nickname" required></label>
+<label>아이디<input class="tx" id="j-login" name="username" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" required><small>영어 소문자, 숫자, 밑줄로 4~20자</small></label>
+<label>비밀번호<input class="tx" id="j-pw" type="password" maxlength="128" autocomplete="new-password" required><small>10자 이상. 다른 사이트에서 쓰는 비밀번호는 쓰지 마세요.</small></label>
+<label>비밀번호 확인<input class="tx" id="j-pw2" type="password" maxlength="128" autocomplete="new-password" required></label>
+<p class="err" role="alert" hidden></p><div class="row end"><button class="line no" type="button">취소</button><button class="line solid">만들고 시작하기</button></div></form></dialog>
+
+<dialog id="d-login" aria-labelledby="h-login"><h2 id="h-login">로그인</h2><form>
+<label>아이디<input class="tx" id="l-login" name="username" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+<label>비밀번호<input class="tx" id="l-pw" type="password" maxlength="128" autocomplete="current-password" required><small>잊었다면 초대해 준 사람에게 새로 받아야 합니다.</small></label>
+<p class="err" role="alert" hidden></p><div class="row end"><button class="line no" type="button">취소</button><button class="line solid">로그인</button></div></form></dialog>
+
+<dialog id="d-gate" aria-labelledby="h-gate"><h2 id="h-gate">비밀번호 입력</h2><form>
+<div class="face"><svg class="big" id="g-face" viewBox="0 0 64 64" aria-hidden="true"></svg><b id="g-name"></b></div>
+<label>비밀번호<input class="tx" id="g-pw" type="password" maxlength="128" autocomplete="current-password" required></label>
+<p class="err" role="alert" hidden></p><div class="row end"><button class="line no" type="button">취소</button><button class="line solid">들어가기</button></div></form></dialog>
+
+<dialog id="d-edit" aria-labelledby="h-edit"><h2 id="h-edit"></h2><form>
+<div id="e-pw"><label>지금 비밀번호<input class="tx" id="e-old" type="password" maxlength="128" autocomplete="current-password"></label><br>
+<label>새 비밀번호<input class="tx" id="e-new" type="password" maxlength="128" autocomplete="new-password"><small>10자 이상. 바꾸면 다른 기기와 연결한 에이전트가 모두 끊깁니다.</small></label></div>
+<p class="err" role="alert" hidden></p>
+<div class="row end"><button class="line far" id="e-forget" type="button">이 기기에서 지우기</button><button class="line" id="e-out" type="button">로그아웃</button></div>
+<div class="row"><button class="line" id="e-link" type="button" style="width:100%">AI 에이전트 연결</button></div>
+<div class="row end"><button class="line no" type="button">닫기</button><button class="line solid" id="e-ok">비밀번호 바꾸기</button></div></form></dialog>
+<script>
+const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const FACE='<g fill="#fff"><circle cx="22.4" cy="27.5" r="3.5"/><circle cx="41.6" cy="27.5" r="3.5"/></g><path d="M20.5 37.8Q32 48.6 43.5 37.8" fill="none" stroke="#fff" stroke-width="3.9" stroke-linecap="round"/>';
+const ICON={key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',login:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l4 4-4 4M14 12H4"/></svg>',start:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'};
+const next=(()=>{const n=new URLSearchParams(location.search).get('next')||'/';return n.startsWith('/connect?')?n:'/'})();
+let data={profiles:[],colors:[]},editing=false,color=0,cur=null,coupon='';
+if(location.hash.length>1){try{coupon=decodeURIComponent(location.hash.slice(1)).slice(0,60)}catch{}history.replaceState(null,'',location.pathname+location.search)}
+const paint=(s,c)=>{s.innerHTML='<circle cx="32" cy="32" r="32"/>'+FACE;s.firstChild.setAttribute('fill',c)};
+const fail=(e,t)=>{e.hidden=!t;e.textContent=t||''};
+async function send(name,body){
+  let r;try{r=await fetch('/door/'+name,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch{throw Error('서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.')}
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(d.error||'처리하지 못했습니다. 다시 시도해 주세요.'),{status:r.status});return d}
+const go=()=>location.assign(next);
+async function load(){try{const r=await fetch('/door',{cache:'no-store'});if(!r.ok)throw 0;data=await r.json();fail($('err'),'')}catch{fail($('err'),'서버에 연결하지 못했습니다. 잠시 뒤 새로고침해 주세요.')}draw()}
+function tile(kind,name,svg,act){const pic=el('span',{className:'pic'});if(typeof svg==='string')pic.innerHTML=svg;else pic.append(svg);const b=el('button',{className:'p '+kind,type:'button',onclick:act},pic,el('b',{textContent:name}));return el('li',{},b)}
+function draw(){
+  document.body.classList.toggle('edit',editing);const some=data.profiles.length>0;
+  $('title').textContent=editing?'프로필 관리':next!=='/'?'어느 프로필을 연결할까요?':some?'누가 사용하나요?':'기출 카드';
+  $('manage').hidden=!some;$('manage').textContent=editing?'완료':'프로필 관리';$('manage').classList.toggle('solid',editing);
+  $('hint').textContent=editing?'':coupon?'초대 코드를 받아 두었습니다. 시작하기를 눌러 프로필을 만드세요.':some?'':'초대받았다면 시작하기를, 이미 프로필이 있다면 로그인을 눌러 주세요.';$('hint').classList.toggle('on',Boolean(coupon));
+  const own=data.profiles.map(p=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 64 64');s.setAttribute('aria-hidden','true');paint(s,p.color);
+    const li=tile('own',p.name,s,()=>editing?edit(p):p.open?pick(p):gate(p));if(!p.open){li.querySelector('.pic').insertAdjacentHTML('beforeend','<span class="key">'+ICON.key+'</span>');li.firstChild.setAttribute('aria-label',p.name+', 비밀번호 필요')}return li});
+  $('who').classList.toggle('four',!editing&&own.length===2);
+  $('who').replaceChildren(...own,...(editing?[]:[tile('tool','로그인',ICON.login,()=>show('d-login')),tile('tool start','시작하기',ICON.start,()=>{$('code').value=coupon;show('d-code')})]));
+}
+function show(id){const d=$(id);fail(d.querySelector('.err'),'');d.showModal();const f=[...d.querySelectorAll('input')].find(i=>!i.value&&i.offsetParent);if(f&&matchMedia('(hover:hover)').matches)f.focus()}
+function form(id,run){const d=$(id),e=d.querySelector('.err'),b=d.querySelector('.solid');d.querySelector('.no').onclick=()=>d.close();d.onclose=()=>d.querySelectorAll('[type=password]').forEach(i=>i.value='');
+  d.querySelector('form').onsubmit=async x=>{x.preventDefault();if(b.disabled)return;b.disabled=true;fail(e,'');try{await run(d)}catch(y){fail(e,y.message)}finally{b.disabled=false}}}
+async function pick(p){try{await send('pick',{id:p.id});go()}catch(e){if(e.status===401){p.open=false;draw();gate(p)}else fail($('err'),e.message)}}
+function gate(p){cur=p;paint($('g-face'),p.color);$('g-name').textContent=p.name;show('d-gate')}
+function edit(p){cur=p;$('h-edit').textContent=p.name;$('e-pw').hidden=$('e-ok').hidden=$('e-out').hidden=$('e-link').hidden=!p.open;show('d-edit')}
+form('d-code',async d=>{await send('code',{code:$('code').value});coupon=$('code').value;d.close();color=data.profiles.length%data.colors.length;
+  $('colors').replaceChildren(...data.colors.map((c,i)=>{const b=el('button',{type:'button',className:'sw',ariaLabel:'색 '+(i+1),onclick:()=>{color=i;tint()}});b.style.setProperty('--c',c);return b}));tint();show('d-join')});
+const tint=()=>{paint($('j-face'),data.colors[color]);[...$('colors').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===color))};
+form('d-join',async()=>{if($('j-pw').value!==$('j-pw2').value)throw Error('두 비밀번호가 서로 다릅니다.');await send('join',{code:coupon,name:$('j-name').value,login:$('j-login').value,password:$('j-pw').value,color});coupon='';go()});
+form('d-login',async()=>{await send('login',{login:$('l-login').value,password:$('l-pw').value});go()});
+form('d-gate',async()=>{await send('login',{id:cur.id,password:$('g-pw').value});go()});
+form('d-edit',async d=>{if(!$('e-new').value)throw Error('새 비밀번호를 입력해 주세요.');await send('password',{id:cur.id,old:$('e-old').value,password:$('e-new').value});d.close();await load();$('hint').textContent='비밀번호를 바꿨습니다.'});
+$('e-out').onclick=async()=>{try{await send('leave',{id:cur.id});$('d-edit').close();await load()}catch(e){fail($('d-edit').querySelector('.err'),e.message)}};
+$('e-forget').onclick=async()=>{try{await send('leave',{id:cur.id,forget:true});$('d-edit').close();await load();if(!data.profiles.length){editing=false;draw()}}catch(e){fail($('d-edit').querySelector('.err'),e.message)}};
+$('e-link').onclick=async()=>{try{await send('pick',{id:cur.id});location.assign('/agents')}catch(e){fail($('d-edit').querySelector('.err'),e.message)}};
+$('manage').onclick=()=>{editing=!editing;draw()};
+addEventListener('pageshow',e=>{if(e.persisted){document.querySelectorAll('dialog[open]').forEach(d=>d.close());load()}});
+load();
+</script>
+</body>
+</html>

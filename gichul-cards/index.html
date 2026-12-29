@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>기출 카드</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='translate(6.3 4.6) scale(.86)'%3E%3Cdefs%3E%3ClinearGradient id='cfb' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23b5d6fb'/%3E%3Cstop offset='0.55' stop-color='%235e9be6'/%3E%3Cstop offset='1' stop-color='%235e9be6'/%3E%3C/linearGradient%3E%3ClinearGradient id='cfo' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffc98a'/%3E%3Cstop offset='0.55' stop-color='%23f39a3d'/%3E%3Cstop offset='1' stop-color='%23f39a3d'/%3E%3C/linearGradient%3E%3ClinearGradient id='cfv' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ddcffb'/%3E%3Cstop offset='0.55' stop-color='%23a98be0'/%3E%3Cstop offset='1' stop-color='%23a98be0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='12' y='11' width='32' height='44' rx='5' fill='%23b0590a' transform='rotate(-24 32 62)'/%3E%3Crect x='12' y='8' width='32' height='44' rx='5' fill='url(%23cfo)' transform='rotate(-24 32 62)' stroke='%23ffffff' stroke-opacity='0.55' stroke-width='1.3'/%3E%3Crect x='16' y='11' width='32' height='44' rx='5' fill='%231f55a0' transform='rotate(-4 32 62)'/%3E%3Crect x='16' y='8' width='32' height='44' rx='5' fill='url(%23cfb)' transform='rotate(-4 32 62)' stroke='%23ffffff' stroke-opacity='0.55' stroke-width='1.3'/%3E%3Crect x='20' y='11' width='32' height='44' rx='5' fill='%236643ae' transform='rotate(17 32 62)'/%3E%3Crect x='20' y='8' width='32' height='44' rx='5' fill='url(%23cfv)' transform='rotate(17 32 62)' stroke='%23ffffff' stroke-opacity='0.55' stroke-width='1.3'/%3E%3Cg transform='rotate(17 32 62)'%3E%3Cpath d='M29.5 30 L36 37 L47.5 22' fill='none' stroke='%23ffffff' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/_gw/touch/cards.png">
+<meta name="claude:search" content="일반기계기사 필기 기출문제를 틴더처럼 한 장씩 밀어 넘기며 푸는 카드 앱입니다. 보기를 눌러 답을 고르고 정답과 해설을 본 뒤, 왼쪽은 다시 볼 문제, 위는 보면 아는 문제, 오른쪽은 아는 문제로 나눕니다. 과목별 색이 다른 플래시카드 형태이며 과목, 시험 결과, 분류로 골라 볼 수 있습니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#27509b">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="ui/katex/katex.css">
+<link rel="stylesheet" href="ui/style.css">
+<script defer src="ui/katex/katex.min.js"></script>
+</head>
+<body>
+<div id="edge" aria-hidden="true" hidden></div><script>document.getElementById('edge').hidden=!navigator.standalone</script>
+<header>
+  <div id="top">
+    <button id="burger" class="icon" type="button" aria-label="메뉴" title="메뉴" aria-expanded="false" aria-controls="pop"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div id="pop" hidden>
+      <a id="home" href="/" referrerpolicy="no-referrer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>돌아가기</a>
+      <button id="m-stack" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 9 4.7-9 4.7-9-4.7zM3.5 12.8l8.5 4.4 8.5-4.4M3.5 17l8.5 4.4 8.5-4.4"/></svg>스택 관리</button>
+      <button id="m-status" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 1.5 1.5L7.5 4.5M3 12.5 4.5 14l3-3M3 19l1.5 1.5 3-3M12 6h9M12 12.5h9M12 19h9"/></svg>문제별 상황</button>
+    </div>
+  </div>
+  <div id="count"><strong>기출 카드</strong><span>불러오는 중</span></div>
+  <button id="view" class="icon" type="button" aria-label="열람 모드" title="열람 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  <button id="open" type="button">골라 보기</button>
+</header>
+<main id="stage" aria-label="문제 카드"></main>
+<p id="hint" hidden>카드를 누르면 정답이 보입니다</p>
+<nav aria-label="카드 넘기기">
+  <button id="undo" type="button" aria-label="되돌리기" title="되돌리기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+  <button id="again" type="button">다시</button>
+  <button id="cue" type="button">보면 알아요</button>
+  <button id="known" type="button">알아요</button>
+  <button id="flip" type="button">정답 보기</button>
+</nav>
+<div id="film" role="group" aria-label="필름스트립" hidden></div>
+<p id="live" aria-live="polite"></p>
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="bar"><h2 id="sheet-title">골라 보기</h2><button id="close" type="button">닫기</button></div>
+  <fieldset><legend>시험</legend><select id="exam"></select></fieldset>
+  <fieldset><legend>과목</legend><div class="chips" id="f-subject"></div></fieldset>
+  <fieldset><legend>시험 결과</legend><div class="chips" id="f-result"></div></fieldset>
+  <fieldset><legend>카드 분류</legend><div class="chips" id="f-mark"></div></fieldset>
+  <label class="chip wide"><input id="shuffle" type="checkbox"><span>순서 섞기</span></label>
+  <button id="start" type="button"></button>
+  <fieldset><legend>번호로 바로 가기</legend><div id="grid" class="nums"></div></fieldset>
+  <div class="bar foot"><span id="saved"></span><button id="reset" type="button">분류와 답 지우기</button></div>
+</dialog>
+<dialog id="menu" aria-labelledby="menu-title">
+  <div class="bar">
+    <h2 id="menu-title"></h2>
+    <button id="menu-close" type="button">닫기</button>
+  </div>
+  <section id="p-stack">
+    <div id="stacks" class="long"></div>
+    <div class="dock">
+      <div class="bar"><p id="moved" role="status"></p><button id="back" type="button">되돌리기</button></div>
+      <div id="move"></div>
+    </div>
+  </section>
+  <section id="p-status">
+    <div class="long"><table id="table"></table></div>
+    <div class="dock">
+      <div class="bar"><p><span id="sum"></span><span id="copied" role="status"></span></p><button id="copy" type="button">CSV로 복사</button></div>
+    </div>
+  </section>
+</dialog>
+<script type="module" src="ui/app.js"></script>
+</body>
+</html>

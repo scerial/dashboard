@@ -1,0 +1,13 @@
+[Unit]
+Description=Planner connector for Claude
+
+[Service]
+WorkingDirectory=%h/dashboards/connector
+ExecStart=/usr/bin/python3 -W ignore connector.py --public https://dashboards.example.ts.net --approve https://dashboards.example.ts.net:707/planner-auth
+Environment=PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=3
+MemoryMax=128M
+
+[Install]
+WantedBy=default.target

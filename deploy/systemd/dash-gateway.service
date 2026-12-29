@@ -1,0 +1,13 @@
+[Unit]
+Description=App gateway
+
+[Service]
+WorkingDirectory=%h/dashboards/gateway
+ExecStart=/usr/bin/python3 gateway.py --no-start
+Environment=PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=3
+MemoryMax=160M
+
+[Install]
+WantedBy=default.target

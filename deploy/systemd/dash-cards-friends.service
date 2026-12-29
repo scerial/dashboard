@@ -1,0 +1,21 @@
+[Unit]
+Description=Exam cards for classmates, with an MCP server
+
+[Service]
+WorkingDirectory=%h/dashboards/cards-friends
+ExecStart=/usr/bin/python3 -W ignore server.py
+Environment=PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 MALLOC_ARENA_MAX=1
+Restart=always
+RestartSec=3
+MemoryMax=160M
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+TemporaryFileSystem=%h
+BindPaths=%h/dashboards/cards-friends
+BindReadOnlyPaths=%h/dashboards/gichul-cards/ui %h/dashboards/gichul-cards/data %h/dashboards/gichul-cards/index.html %h/dashboards/gateway/icons
+BindReadOnlyPaths=%h/dashboards/cards-friends/server.py %h/dashboards/cards-friends/people.py %h/dashboards/cards-friends/common.py %h/dashboards/cards-friends/cards.py %h/dashboards/cards-friends/agents.py %h/dashboards/cards-friends/door.html %h/dashboards/cards-friends/agents.html
+
+[Install]
+WantedBy=default.target
