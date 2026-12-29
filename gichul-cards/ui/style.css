@@ -54,7 +54,7 @@ nav #known{color:var(--good)}
 @media(min-aspect-ratio:115/100){.view .card{max-width:1100px}}
 .view .now{touch-action:pan-y;cursor:pointer}
 .view .exp{touch-action:pan-y}
-.view .choice,.view .redo{pointer-events:none}
+.view .choice,.view .redo,.view button.tag{pointer-events:none}
 .view .redo{visibility:hidden}
 .beside{box-shadow:0 10px 34px rgb(0 0 0/.24);pointer-events:none}
 .slide{transition:transform .22s cubic-bezier(.3,.7,.3,1)}
@@ -88,6 +88,9 @@ nav #known{color:var(--good)}
 .tag{background:var(--card);padding:.25em .8em;border-radius:2em;font-weight:700;color:var(--mute)}
 .tag.wrong{color:var(--bad)}
 .tag.right{color:var(--good)}
+.tag.guess{color:light-dark(#7b2fbe,#d2a8ff)}
+button.tag{position:relative;min-height:0;font:inherit;font-weight:700;line-height:inherit}
+button.tag::after{content:"";position:absolute;inset:-10px}
 .pic{flex:1;min-height:0;position:relative;margin-top:calc(var(--p)*.5)}
 .pic img{position:absolute;inset:0;margin:auto;width:calc(var(--w)*var(--k)*1px);height:auto;max-width:100%;max-height:100%;object-fit:contain}
 img{mix-blend-mode:multiply}
