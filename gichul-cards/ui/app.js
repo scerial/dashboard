@@ -161,9 +161,22 @@ function deck(q) {
   stage.querySelectorAll('.card:not(.blank):not(.end)').forEach(fitCard);
 }
 
+const tint = document.querySelector('meta[name=theme-color]');
+
+function paintBar() {
+  const edge = $('edge');
+  const color = getComputedStyle(edge).backgroundColor;
+  if (color === tint.content) return;
+  tint.content = color;
+  edge.replaceWith(edge.cloneNode());
+}
+
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', paintBar);
+
 function draw(scrub = false) {
   const q = current();
   document.body.className = (q ? `s${(q.subject - 1) % 5 + 1}` : 's1') + (viewing ? ' view' : '');
+  paintBar();
   document.querySelector('nav').hidden = viewing;
   $('view').setAttribute('aria-pressed', viewing);
   $('hint').hidden ||= !viewing;
