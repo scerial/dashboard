@@ -27,6 +27,8 @@ export class Store extends EventTarget {
 
   pick(id) { return this.marks[id]?.pick ?? null; }
 
+  guessed(id) { return this.marks[id]?.guess ?? false; }
+
   when(id) { return this.marks[id]?.at ?? null; }
 
   shown(id) { return this.fresh.has(String(id)) ? null : this.pick(id); }
@@ -39,8 +41,8 @@ export class Store extends EventTarget {
   set(ids, part) {
     const changed = [];
     for (const id of [ids].flat().map(String)) {
-      const next = { v: this.get(id), pick: this.pick(id), ...part };
-      if (next.v === this.get(id) && next.pick === this.pick(id)) continue;
+      const next = { v: this.get(id), pick: this.pick(id), guess: this.guessed(id), ...part };
+      if (next.v === this.get(id) && next.pick === this.pick(id) && next.guess === this.guessed(id)) continue;
       this.marks[id] = { ...next, at: Math.max(Date.now(), (this.when(id) ?? 0) + 1) };
       this.unsent.add(id);
       changed.push(id);
@@ -51,7 +53,7 @@ export class Store extends EventTarget {
     if (this.ready) for (const id of changed) this.send(id);
   }
 
-  clear() { this.set(Object.keys(this.marks), { v: null, pick: null }); }
+  clear() { this.set(Object.keys(this.marks), { v: null, pick: null, guess: false }); }
 
   tell(ids, here) {
     this.dispatchEvent(new CustomEvent('change', { detail: { ids: ids.map(Number), here } }));
@@ -100,11 +102,11 @@ export class Store extends EventTarget {
     for (const [id, next] of entries) {
       if (next.at <= (this.when(id) ?? 0)) continue;
       const pick = next.pick ?? null;
-      if (this.get(id) !== next.v || this.pick(id) !== pick) {
-        this.hide(id, Boolean(next.v));
-        changed.push(id);
-      }
-      this.marks[id] = { v: next.v, pick, at: next.at };
+      const guess = next.guess ?? false;
+      const moved = this.get(id) !== next.v || this.pick(id) !== pick;
+      if (moved) this.hide(id, Boolean(next.v));
+      if (moved || this.guessed(id) !== guess) changed.push(id);
+      this.marks[id] = { v: next.v, pick, guess, at: next.at };
       this.unsent.delete(id);
     }
     if (changed.length) write(this.key, this.marks);

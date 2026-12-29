@@ -69,7 +69,7 @@ function finish() {
     go(`전체 ${exam.questions.length}문제 보기`, 'all', !t.again && !t.cue && !t.left));
 }
 
-const make = (id, face) => renderCard(byId(id), { base: exam.images, side: face, picked: store.shown(id), hasAttempt: exam.hasAttempt });
+const make = (id, face) => renderCard(byId(id), { base: exam.images, side: face, picked: store.shown(id), hasAttempt: exam.hasAttempt, guessed: store.guessed(id) });
 
 function pages(q) {
   const top = q ? make(q.id, side) : finish();
@@ -338,6 +338,14 @@ stage.addEventListener('pointerup', drop);
 stage.addEventListener('pointercancel', drop);
 stage.addEventListener('click', e => {
   if (viewing && e.target.closest('.now:not(.end)')) return flip();
+  if (e.target.closest('.now [data-guess]') && !moving) {
+    const { id } = current();
+    store.set(id, { guess: !store.guessed(id) });
+    draw();
+    stage.querySelector('.now [data-guess]').focus({ preventScroll: true });
+    $('live').textContent = store.guessed(id) ? '찍어서 맞힘으로 표시했습니다' : '맞힘으로 되돌렸습니다';
+    return;
+  }
   if (e.target.closest('.now [data-redo]') && !moving) {
     store.set(current().id, { pick: null });
     draw();

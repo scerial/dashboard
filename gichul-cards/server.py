@@ -119,7 +119,7 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             data = json.loads(self.rfile.read(size))
             value, at = data['v'], int(data['at'])
-            if value not in VALUES or ('pick' in data and data['pick'] not in PICKS):
+            if value not in VALUES or ('pick' in data and data['pick'] not in PICKS) or not isinstance(data.get('guess', False), bool):
                 raise ValueError
         except (ValueError, KeyError, TypeError, OverflowError):
             self.reply(400, {'error': 'json'})
@@ -128,7 +128,7 @@ class Handler(SimpleHTTPRequestHandler):
             marks = load(self.who, hit[1])
             was = marks.get(hit[2], {})
             if at >= was.get('at', 0):
-                marks[hit[2]] = {'v': value, 'pick': data.get('pick', was.get('pick')), 'at': at}
+                marks[hit[2]] = {'v': value, 'pick': data.get('pick', was.get('pick')), 'guess': data.get('guess', was.get('guess', False)), 'at': at}
                 save(self.who, hit[1], marks)
         self.reply(200, {'ok': True})
 
